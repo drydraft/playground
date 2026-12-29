@@ -396,13 +396,9 @@ body {
   flex: none;
 }
 
-/* Panels container: zero padding/border/background directly on [role="tabpanel"] */
-.panels {
-  display: grid;
-}
-
-.panels > [role="tabpanel"] {
-  grid-area: 1 / 1;
+/* Panels container: inactive panels use display:none so they never intercept pointer events */
+.panels > [role="tabpanel"][hidden] {
+  display: none !important;
 }
 
 .panel-card {

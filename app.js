@@ -110,11 +110,7 @@
       tab.tabIndex = isSelected ? 0 : -1;
 
       const panel = panels.get(tab);
-      if (isSelected) {
-        panel.removeAttribute('hidden');
-      } else {
-        panel.hidden = 'until-found';
-      }
+      panel.hidden = !isSelected;
     }
 
     document.title = GAME_TITLES[activeGame] || 'drydraft · Playground';
@@ -133,8 +129,6 @@
 
   for (const tab of tabs) {
     tab.addEventListener('click', () => selectTab(tab));
-    const panel = panels.get(tab);
-    panel.addEventListener('beforematch', () => selectTab(tab, { updateHash: false }));
   }
 
   tablist.addEventListener('keydown', (e) => {
@@ -167,9 +161,9 @@
     [0, 4, 8], [2, 4, 6],
   ];
   const TTT_COORDS = [
-    [50, 50], [150, 50], [250, 50],
-    [50, 150], [150, 150], [250, 150],
-    [50, 250], [150, 250], [250, 250],
+    [47, 47], [150, 47], [253, 47],
+    [47, 150], [150, 150], [253, 150],
+    [47, 253], [150, 253], [253, 253],
   ];
 
   const tttCells = Array.from(document.querySelectorAll('.ttt-cell'));
@@ -603,7 +597,7 @@
     painting = true;
     strokeDirty = false;
     paintValue = e.button === 2 ? 0 : pxSelectedColor;
-    pxGridEl.setPointerCapture(e.pointerId);
+    try { pxGridEl.setPointerCapture(e.pointerId); } catch {}
     applyPaintAt(cellIndexFromPoint(e.clientX, e.clientY));
   });
 
